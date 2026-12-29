@@ -13,15 +13,16 @@ const WIND_STREAKS = [
 ];
 
 export function IntroFlyover() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) {
-      setVisible(false);
-      return;
-    }
-    const timer = setTimeout(() => setVisible(false), 5400);
+    if (mq.matches) return;
+    if (window.sessionStorage.getItem("tx_intro_seen") === "1") return;
+    window.sessionStorage.setItem("tx_intro_seen", "1");
+    setVisible(true);
+    const timer = setTimeout(() => setVisible(false), 2600);
     return () => clearTimeout(timer);
   }, []);
 
@@ -65,11 +66,11 @@ export function IntroFlyover() {
               opacity: [1, 1, 0],
             }}
             transition={{
-              duration: 5.2,
+              duration: 2.3,
               times: [0, 0.5, 1],
               ease: [0.22, 0.68, 0.32, 1],
             }}
-            className="relative flex items-center"
+            className="relative flex items-center will-change-transform"
           >
             {/* Triple Wingtip & Engine Slipstream Contrails */}
             <div className="relative -mr-14 flex flex-col items-end gap-12">

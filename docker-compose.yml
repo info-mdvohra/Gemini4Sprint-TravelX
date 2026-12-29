@@ -1,6 +1,9 @@
+name: infoservices_travelgentx
+
 services:
   travel-agentx:
     build: .
+    image: infoservices_travelgentx:latest
     ports:
       - "8080:8080"
     env_file:
